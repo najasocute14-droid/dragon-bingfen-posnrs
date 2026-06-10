@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "An order representing drinks or snacks purchased by the customer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique order identifier"
+        },
+        "queueNumber": {
+          "type": "string",
+          "description": "Formatted queue number, e.g. A-001"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Name of the customer for calling the queue"
+        },
+        "items": {
+          "type": "array",
+          "description": "Array of ordered items containing quantity, price, and name details"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total checkout cost of the order"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "promptpay"],
+          "description": "Cash handover or QR PromptPay scanning transfer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_payment", "payment_notified", "preparing", "ready", "completed"],
+          "description": "The current workflow state of the order"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of terminal updates"
+        },
+        "slipImage": {
+          "type": "string",
+          "description": "Base64 encoded image string of the payment transfer slip"
+        }
+      },
+      "required": ["id", "queueNumber", "customerName", "items", "totalAmount", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "System or merchant store configurations such as PromptPay credentials.",
+      "type": "object",
+      "properties": {
+        "promptpayId": {
+          "type": "string",
+          "description": "Store's PromptPay phone number or national tax ID for receiving payments"
+        },
+        "promptpayName": {
+          "type": "string",
+          "description": "Display name of the store registered with PromptPay"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when configuration was saved"
+        }
+      },
+      "required": ["promptpayId", "promptpayName"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Universal collection synchronizing order statuses and slips in real-time between clients."
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "System wide parameters like PromptPay credentials editable from merchant backend."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "POS Cafe Storefront & Merchant Panel",
+  "description": "An interactive, real-time POS storefront cafe with synchronized live Customer mobile view (PromptPay QR generation, order receipts, active order notifications) and Kitchen Merchant console screen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
